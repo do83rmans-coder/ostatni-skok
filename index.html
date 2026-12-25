@@ -1,0 +1,77 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ostatni skok</title>
+<!-- Ładnie to tak zaglądać do źródła? Kryjówka jest zaszyfrowana. Wracaj do roboty. -->
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:linear-gradient(#1b1036,#5b1d63 45%,#d4477f 85%,#ff9a62) fixed;color:#fff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:16px 16px 60px}header{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+#stars{font-size:24px;letter-spacing:2px;color:#ffd84d}h1{font:italic 900 38px/1.05 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:22px 0 12px;color:#ffd0e4;text-shadow:3px 3px 0 #1b1036}
+.box{background:#150c2be8;border-radius:14px;padding:16px;margin:14px 0}.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}.from{color:#5ff0e0;font-weight:700}
+textarea,input{width:100%;background:#0b0618;color:#d9fff9;border:2px solid #5ff0e0;border-radius:10px;padding:12px;font:16px/1.5 Menlo,Consolas,monospace}textarea{height:680px;font-size:16px;white-space:pre;overflow:auto}input{text-transform:uppercase;letter-spacing:.12em}label{display:block;margin:12px 0 4px;font-weight:700}
+button{font:800 17px system-ui;min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:#5ff0e0;color:#150c2b;width:100%;margin-top:12px;cursor:pointer}button.alt{background:#432a68;color:#fff}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+pre{white-space:pre-wrap;margin:0;font:14px/1.6 Menlo,monospace}#big{position:fixed;inset:0;background:#0b0618ed;display:grid;place-content:center;text-align:center;padding:24px;z-index:9}#big h2{font:italic 900 54px/1 Impact,"Arial Narrow",sans-serif;margin:0;color:#ffd84d}#big.bad h2{color:#ff5470}#big p{font-size:19px;max-width:420px}
+svg{width:100%;display:block}.spots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spots button{margin:0;padding:8px;font-size:15px;background:#432a68;color:#fff}.spots small{display:block;font-weight:500}
+</style></head><body><main><header><span id="crew"></span><span id="stars" role="img"></span></header><div id="app"></div></main>
+<div id="big" role="dialog" aria-modal="true" hidden><h2></h2><p></p><button>Dalej</button></div>
+<script>
+const DATA={"palma":{"bug":"znak","vault":{"s":"3q20m0br8yiJPZ+qL0E2yA==","i":"xToH4XOTyNQR6Rxt","d":"LVUVT2eKul5ifj9Qbn6ZRXEBJl0gW094iQgOENVobb6hUClCY7rYBc2Z35Wx8PQiu/27RdGDl3a/lkQeALLX3Uzm7cpYrZR25idi4VN0Q4HG0D5ertI0ufmb67ebZRBDCbegKOxNA+fEqCoJkSTRFxKSbwOe6zjTdR0QQLUtjcuImHt4xfNBY6nfmGRzE1ZFwHgtT6HokHN6lKVEOSH78f1h+gU+MGPzEZJTcXEY/yq9FEbPfD3oAfUfFslarGwyEfVMShN2zidu9AW+6dQ0Kd0I8gVmqAzTG6dYfkeyfpZ40w8Tpgxb/aqit1a4Vx1hUo2tNlXO+C27Rn9JJJrVQ8vJ+FqwnXWNXe84gKKzoh0ADXeT4Vn4jgQW4Bexwrp77hGZdpzRnbd0cQm72SEhXSQieL3HQAYs08/itrWB6Q7tntESL6SkkHLzPGmGiDP6sohb0cHGKn0ZrW7LfMh+9RQ0tnsjADeyN1sj556wkEQS6tDEBRalVNtvy0eENDYTaTwA/cSk65jXhmEZJ0+US8KKmx6RLhNUrwMnVI6GqAzTP2CUxe8v0EFoag86hFg6O7ZFZdVobMlimtpOXjLkT/L93VVjpfIA6IuhJlkkIqf68Y5wMIqGmds1ND3X6z5glAG6SVWPJCIzLRMmQPXQNA+mZtLrIuX0gs9Uxq4flP89XFIA/AUQay3odT927GWcP8z9QdVpOYG94cnF1kt3ZdgsdkrnKLbgCwbwOtqnxAvddjlXeMQiwXUadnzrxS+hOwLiZcIUsBvWQ1Rorq3IM+Yc1fe2uL6hH3KZpV8TTxd4FOUi3vrkW5JEmhC53NjAi32FLpiwTY3aUH3n+E20geCBeKimR+l6Iw73xD9+s/zV8SZH5ZKQPCgvugmwZUH2cxwD8Bll9sBA6CuedfhAEQZHkxV8TheWoKoTgjvxBDNfh9YjP+214iw6ryJ1wS2TMpMX5GLjBH0IrC+jMLEOzIa0p+SsmgCVydp4uwaT5yCtFQjBV/3f/qRdQ8Ku2+xGOEFEo4wsBPOBEHntxpH3wtfpKTFYa4ZKOa0mGv+JCpiyuFyCkfY6K76oum7tgPrq/yfH3Fl3qdF7E5cXQuewQK8OQc4Xsha93KRehEN+mfTixn7m3WvFN3wJ3qjblCERYpqA7p6lPqUYiudKXSLJll0nnXobzXO4OvD3EcK6C2pdUzbmY5KkAnenmweqQThQRTYg"}},"flaming":{"bug":"petla","vault":{"s":"QV+zjZjXp2BzSjkMgrCcAA==","i":"9Xw71qVlbvCRs2Z4","d":"cPueA0T4CXTwIp4MlYNPebGf3II0Gtxt+MmOZXEYyFx1cZRI4HzCHc6AxUA1badY5R41jhrVO/KQL3r6t4bigKp70qZ3or7VqJUpLXIWRZsi5tNi5Z34f0Dpg+4H1WngEgMtydLVOiqeARvYe7y6nFx370YR4P25sSaGW2fdRdaz4me4G347oVliKMvsihLbvLu6luPCuO0VvVLTM8VXWuIp/Vp8YDRTRH6wTHFWsD2p3eDdlJN1dvmmnbnZeZBpYcrKuvirI0ki0BueOSCRZos8uRf94TsMEOsNXDiWvj7u8+YZW61pySgGLXzeyvw0cxE0AF5JoSj/xoVh+zWKQ14BPdBOsCHz4rX+MjgLK+jJGA3RPdyVoVqs2X8DHELU26b7000KOD2wPGf74Tti3sADPBXzcV3+CjGgjSj5RZtCLX5TL1+pdTEUE1U6+PSmRWZ0c+sKDj1vdgzWm8QHHB4F3Z2c5urKzEf59GDC2gOq3z9jqvsVPr0XtGzKeJAG1BBc9Dhwuz0JFaQy37kkgrRBL7ru+Mjrl+EK+6Zoy81oFM7KCLVTsqL36zWMbIEMjhqL3e+t7K7Y/1PbkNQ9ItdPnmSzKRWKJdnnt68ZTXInECMKfHOX2IzZDhfdM+cSHkB6srhx4+QZo6nVfnsAO5dgnKvIBhXV6DY+thqIoUDcNS4clompqDYp6uLxpk7VZwUGrcAjwjb5s0DjxOUcnV6ZyKp4vqxq6POmZDOp+RECgJ5o8lLNSIqnLjX8Q8G9V/BV6M4E9vUPmUyVlbBcUuckGivUZ9MNyU3mAmCVfiDhkn/2w7JzB6tMU8V0Smxqxohq78hBExKSs1d424J99C2EIgnF5Fcil+uzT6NP9dtXNGNMRpIAC2GrdftId6wxw4X1Sz2qVpaHRjmVMoJUgVuVvQ/TE54oPbhj7VkvR08g4OSXnZv4fcoI3uhh9x6gFipiBvuR9pys2Oyd1T5T9mSASNGGW9YPS6fya9wlu3PKqctKWcPWGoVjZU0JCFNMk5/SeQZcj+sTsxFMqit+AmE0fjRzXjcTMmJg//D4tZT29gKvwH+mOpscdYo2nUTXotrE75nJgoLpsqGAR4MDj0a2/0cXxzaH7TUXj9aoq87C+RLe84mV61AY6pv9vCw6EgqmY+0miIawHBI="}}}, $=s=>document.querySelector(s), app=$('#app'), q=new URLSearchParams(location.search), id=q.get('e');
+const KEY='skok-'+id; if(q.has('reset')){localStorage.removeItem(KEY);history.replaceState(null,'','?e='+id)}
+let st={m:0,stars:0,h:[0,0,0],code:'',parts:['','',''],pass:''}; try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st)); let vault=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const CODE=b=>`function odszyfruj(szyfr, klucz) {
+  const alfabet =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let wynik = "";
+
+  // przejdź po WSZYSTKICH
+  // literach szyfru
+  for (
+    let i = 0;
+    i < szyfr.length${b==='petla'?' - 1':''};
+    i++
+  ) {
+    const pozycja =
+      alfabet.indexOf(szyfr[i]);
+    const cyfra =
+      +klucz[i % klucz.length];
+
+    // COFNIJ literę
+    // o cyfrę klucza
+    wynik += alfabet[
+      (pozycja ${b==='znak'?'+':'-'} cyfra + 26) % 26
+    ];
+  }
+
+  return wynik;
+}`;
+const TESTS=[['BCD','111','ABC'],['XKEG','2222','VICE'],['AB','12','ZZ']];
+const HINTS=[
+ ['Błąd jest jeden i siedzi w jednej linijce. Porównaj wyniki testów.','Przeczytaj komentarze. Kod pod jednym z nich robi coś innego, niż komentarz obiecuje.',{znak:'„Cofnij” to odejmowanie. Sprawdź znak przed słowem cyfra.',petla:'Pętla kończy się o jedną literę za wcześnie. Sprawdź jej warunek.'}],
+ ['Szukaj czterech naklejek ze swoim symbolem w kuchni i w toalecie obok pokoju Olka.','Trzy naklejki to części szyfru. Czwarta, list gończy, to czterocyfrowy klucz.','Odszyfruj każdą część osobno, tym samym kluczem, i sklej wyniki w kolejności 1, 2, 3.'],
+ ['Skreślaj miejsca po kolei. Każda informacja coś wyklucza.','Port to kuchnia, a Zatoka to toaleta. Zacznij od wykluczenia całej dzielnicy.','Zadaj sobie pytanie: gdzie jest woda, a gdzie jej nie ma?']];
+function stars(){$('#stars').textContent='★'.repeat(st.stars)+'☆'.repeat(5-st.stars);$('#stars').setAttribute('aria-label','Poziom pościgu: '+st.stars+' z 5')}
+function big(t,p,bad,next){const b=$('#big');b.hidden=false;b.className=bad?'bad':'';b.querySelector('h2').textContent=t;b.querySelector('p').textContent=p;const k=b.querySelector('button');k.onclick=()=>{b.hidden=true;next&&next()};k.focus()}
+function star(next){st.stars++;if(st.stars>=5){st.stars=0;save();big('BUSTED','Pięć gwiazdek! Kaucja: 10 pompek przy świadkach.',true,()=>{stars();next&&next()})}else{save();stars();next&&next()}}
+// kod gracza działa w Workerze: nieskończona pętla nie zawiesi strony
+function run(code,calls){return new Promise((ok,no)=>{const u=URL.createObjectURL(new Blob([code+'\n;onmessage=e=>{try{postMessage({r:e.data.map(a=>String(odszyfruj(...a)))})}catch(x){postMessage({e:String(x)})}}'],{type:'text/javascript'}));const w=new Worker(u);const end=f=>{clearTimeout(t);w.terminate();URL.revokeObjectURL(u);f()};const t=setTimeout(()=>end(()=>no('Kod działa za długo. Czy pętla się kończy?')),2000);w.onmessage=e=>end(()=>e.data.e?no(e.data.e):ok(e.data.r));w.onerror=e=>{e.preventDefault();end(()=>no(e.message||'Błąd składni'))};w.postMessage(calls)})}
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pass){const v=DATA[id].vault,b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:un(v.s),iterations:300000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(v.i)},k,un(v.d))))}
+function hints(m){const n=st.h[m];return `<div class="box"><b>Informator</b>${HINTS[m].slice(0,n).map(h=>`<p>${typeof h==='string'?h:h[DATA[id].bug]}</p>`).join('')}${n<3?`<button class="alt" id="hint">Podpowiedź ${n+1}/3 (+1 gwiazdka)</button>`:'<p>Informator nic więcej nie wie.</p>'}</div>`}
+function bindHint(m){const h=$('#hint');if(h)h.onclick=()=>{st.h[m]++;star(draw)}}
+function go(m){st.m=m;save();draw();scrollTo(0,0)}
+function draw(){stars();$('#crew').textContent='EKIPA '+(id==='palma'?'🌴 PALMA':'🦩 FLAMING');[intro,m1,m2,m3,end][st.m]()}
+function intro(){app.innerHTML=`<h1>Ostatni skok w Vice City</h1><div class="box"><p class="from">Nieznany numer</p><p>Skok się udał, ale ja wpadłem. Łup leży w dwóch kryjówkach w tym mieszkaniu.</p><p>Mój dekoder jest zepsuty. Napraw go, zbierz szyfr i znajdź kryjówkę.</p><p><b>Federalni podsłuchują wszystkie AI. Użyjesz jednego, spalisz robotę.</b></p></div><button id="go">Biorę tę robotę</button>`;$('#go').onclick=()=>go(1)}
+function m1(){app.innerHTML=`<h1>Misja 1: Zepsuty dekoder</h1><div class="box"><p class="from">Haker</p><p>W kodzie jest <b>jeden błąd w jednej linijce</b>. Popraw go i odpal testy.</p></div><label for="code">dekoder.js</label><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea><button id="run">Uruchom testy</button><button class="alt" id="orig">Przywróć kod</button><div class="box" id="out" aria-live="polite" hidden></div>${hints(0)}`;
+ const t=$('#code');t.value=st.code||CODE(DATA[id].bug);t.oninput=()=>{st.code=t.value;save()};t.oncopy=t.oncut=e=>{e.preventDefault();big('FEDERALNI SŁUCHAJĄ','Kopiujesz kod? Do kogo chcesz go wysłać?',true)};
+ $('#orig').onclick=()=>{st.code='';save();t.value=CODE(DATA[id].bug)};
+ $('#run').onclick=async()=>{const o=$('#out');o.hidden=false;try{const r=await run(t.value,TESTS.map(x=>[x[0],x[1]]));const good=r.every((v,i)=>v===TESTS[i][2]);o.innerHTML='<pre>'+TESTS.map((x,i)=>esc(`${r[i]===x[2]?'✓':'✗'} odszyfruj("${x[0]}", "${x[1]}")\n  jest: "${r[i]}"  ma być: "${x[2]}"`)).join('\n')+'</pre>';if(good){st.code=t.value;big('MISSION PASSED!','Dekoder działa. Respect +',false,()=>go(2))}else big('WASTED','Testy nie przeszły. Porównaj wyniki pod kodem.',true)}catch(e){o.innerHTML='<pre>'+esc(e)+'</pre>';big('WASTED','Kod się wywalił. Szczegóły są pod kodem.',true)}};bindHint(0)}
+function m2(){app.innerHTML=`<h1>Misja 2: Przechwycona wiadomość</h1><div class="box"><p class="from">Haker</p><p>Zostawiłem w mieszkaniu <b>4 naklejki</b> z symbolem: <b>${id==='palma'?'🌴 palma':'🦩 flaming'}</b>. Trzy to części szyfru, jedna to klucz.</p><p>Naklejek nie zrywaj. Cudzych nie ruszaj.</p></div><div class="box"><label for="c">Część szyfru</label><input id="c" maxlength="4" autocomplete="off" autocorrect="off"><label for="k">Klucz</label><input id="k" maxlength="4" inputmode="numeric" autocomplete="off"><button id="dec">Odszyfruj</button><p id="res" aria-live="polite"></p></div><div class="box"><label for="p">Całe hasło (12 liter)</label><input id="p" maxlength="20" autocomplete="off" autocorrect="off"><button id="open">Włam się</button></div>${hints(1)}`;
+ $('#dec').onclick=async()=>{const c=$('#c').value.trim().toUpperCase(),k=$('#k').value.trim(),o=$('#res');if(!/^[A-Z]{4}$/.test(c)||!/^\d{4}$/.test(k)){o.textContent='Potrzebuję 4 liter szyfru i 4 cyfr klucza.';return}try{o.innerHTML='Wynik: <b>'+esc((await run(st.code,[[c,k]]))[0])+'</b>'}catch(e){o.textContent=e}};
+ $('#open').onclick=async()=>{const b=$('#open'),p=$('#p').value.toUpperCase().replace(/[^A-Z]/g,'');b.disabled=true;try{vault=await open_(p);st.pass=p;big('MISSION PASSED!','Jesteś w systemie. Respect +',false,()=>go(3))}catch{big('WASTED','Złe hasło. Sprawdź kolejność części.',true)}b.disabled=false};bindHint(1)}
+async function m3(){if(!vault){try{vault=await open_(st.pass)}catch{return go(2)}}
+ const v=vault,r=(x,y,w,h,f,t,s=30)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#ffd0e4" stroke-width="6"/><text x="${x+w/2}" y="${y+h/2+10}" text-anchor="middle" fill="#fff" font-size="${s}" font-weight="800">${t}</text>`;
+ app.innerHTML=`<h1>Misja 3: Skok</h1><div class="box"><p class="from">Przechwycone od kuriera</p><ol>${v.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="box"><svg viewBox="170 0 1380 1010" role="img" aria-label="Mapa mieszkania">${r(380,10,540,360,'#33293f','STREFA ZAMKNIĘTA',44)}${r(1100,200,430,250,'#33293f','ZAMKNIĘTE',44)}${r(1100,450,430,360,'#432a68','BAZA',60)}<path d="M190 370H930V200H1100V820H190Z" fill="#8a2c68" stroke="#ffd0e4" stroke-width="6"/><text x="560" y="620" text-anchor="middle" fill="#fff" font-size="60" font-weight="800">PORT</text>${r(870,820,270,180,'#17707a','')}<text x="850" y="930" text-anchor="end" fill="#fff" font-size="50" font-weight="800">ZATOKA</text><text x="240" y="885" fill="#fff" font-size="44">▲ wejście</text>${v.spots.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="38" fill="#ffd84d"/><text x="${s.x}" y="${s.y+18}" text-anchor="middle" font-size="52" font-weight="900" fill="#150c2b">${s.id}</text>`).join('')}</svg></div><p>Wskaż kryjówkę. Zły strzał to gwiazdka.</p><div class="spots">${v.spots.map(s=>`<button data-s="${s.id}">${s.id}. ${esc(s.gta)}<small>${esc(s.name)}</small></button>`).join('')}</div>${hints(2)}`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>+b.dataset.s===v.spot?big('MISSION PASSED!','Masz kryjówkę. Jest tylko jeden problem…',false,()=>go(4)):big('WASTED','Pusto. Ktoś zadzwonił na policję.',true,()=>star()));bindHint(2)}
+async function end(){if(!vault){try{vault=await open_(st.pass)}catch{return go(2)}}
+ app.innerHTML=`<h1>To nie twój łup</h1><div class="box"><p class="from">Haker</p><p>Znalazłeś kryjówkę <b>${esc(vault.partner)}</b>. Twoją zna druga ekipa.</p><p>Spotkajcie się w Bazie i wymieńcie się informacjami. Cenę ustalcie sami.</p></div><button id="show">Pokaż kryjówkę</button><div class="box" id="loc" hidden></div>`;$('#show').onclick=()=>{$('#loc').hidden=false;$('#loc').textContent=vault.where}}
+if(!DATA[id]){app.innerHTML='<h1>Zły adres</h1><div class="box">Zeskanuj kod QR ze swojej karty.</div>'}else draw();
+</script></body></html>
